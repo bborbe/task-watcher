@@ -28,10 +28,10 @@ task-watcher --version
 ```yaml
 vaults:
   personal:
-    path: ~/vaults/private-personal
+    path: /Users/YOUR_USER/vaults/private-personal
     tasks_dir: "25 Tasks"
   work:
-    path: ~/vaults/seibert-personal
+    path: /Users/YOUR_USER/vaults/seibert-personal
     tasks_dir: "25 Tasks"
 
 watchers:
