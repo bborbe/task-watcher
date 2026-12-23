@@ -147,7 +147,15 @@ func parseVaults(ctx context.Context, rawVaults map[string]rawVaultEntry) ([]Vau
 }
 
 func expandHome(path string, homeDir *string) (string, error) {
-	if !strings.HasPrefix(path, "~/") {
+	rest := ""
+	switch {
+	case strings.HasPrefix(path, "~/"):
+		rest = path[1:]
+	case strings.HasPrefix(path, "$HOME/"):
+		rest = path[len("$HOME"):]
+	case strings.HasPrefix(path, "${HOME}/"):
+		rest = path[len("${HOME}"):]
+	default:
 		return path, nil
 	}
 	if *homeDir == "" {
@@ -157,7 +165,7 @@ func expandHome(path string, homeDir *string) (string, error) {
 		}
 		*homeDir = home
 	}
-	return *homeDir + path[1:], nil
+	return *homeDir + rest, nil
 }
 
 // validateNoRemovedChannelFields rejects a watcher entry that still carries one

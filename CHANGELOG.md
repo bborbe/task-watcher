@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 
+## Unreleased
+
+- docs: use `$HOME` paths in the README vault example
+- feat: expand `$HOME/` and `${HOME}/` in vault paths beside `~/`
+
 ## v0.24.4
 
 - chore: update go module dependencies

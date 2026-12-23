@@ -103,6 +103,30 @@ watchers: []
 			Expect(err.Error()).To(ContainSubstring("tasks_dir"))
 		})
 
+		It("expands $HOME/ and ${HOME}/ in vault path", func() {
+			path := writeTempConfig(`
+vaults:
+  personal:
+    path: $HOME/notes/vault
+    tasks_dir: "24 Tasks"
+  work:
+    path: ${HOME}/work/vault
+    tasks_dir: "24 Tasks"
+watchers: []
+`)
+			DeferCleanup(os.Remove, path)
+
+			cfg, err := config.NewLoader(path).Load(ctx)
+			Expect(err).NotTo(HaveOccurred())
+
+			home, err := os.UserHomeDir()
+			Expect(err).NotTo(HaveOccurred())
+			for _, v := range cfg.Vaults {
+				Expect(v.Path).To(HavePrefix(home))
+				Expect(v.Path).NotTo(ContainSubstring("HOME"))
+			}
+		})
+
 		It("expands ~/ in vault path", func() {
 			path := writeTempConfig(`
 vaults:
