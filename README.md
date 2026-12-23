@@ -28,11 +28,11 @@ task-watcher --version
 ```yaml
 vaults:
   personal:
-    path: ~/Documents/Obsidian/Personal
-    tasks_dir: "24 Tasks"
+    path: ~/vaults/private-personal
+    tasks_dir: "25 Tasks"
   work:
-    path: ~/Documents/Obsidian/Work
-    tasks_dir: "Tasks"
+    path: ~/vaults/seibert-personal
+    tasks_dir: "25 Tasks"
 
 watchers:
   - name: human-review

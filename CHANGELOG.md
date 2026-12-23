@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+## Unreleased
+
+- docs: use the new vault paths in the README example
+
 ## v0.24.4
 
 - chore: update go module dependencies
