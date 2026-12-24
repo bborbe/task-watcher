@@ -1,4 +1,5 @@
-autoRelease: true
+# The maintainer bot cuts releases (.maintainer.yaml), so dark-factory must not.
+autoRelease: false
 validationPrompt: docs/dod.md
 workflow: direct
 env:
