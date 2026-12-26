@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 
 
-## Unreleased
+## v0.25.1
 
 - refactor: switch vault library imports from github.com/bborbe/vault-cli/pkg/... to github.com/bborbe/vault/pkg/... (domain, ops, storage)
 
