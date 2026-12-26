@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 
 
+## Unreleased
+
+- refactor: switch vault library imports from github.com/bborbe/vault-cli/pkg/... to github.com/bborbe/vault/pkg/... (domain, ops, storage)
+
 ## v0.25.0
 
 - docs: use `$HOME` paths in the README vault example
